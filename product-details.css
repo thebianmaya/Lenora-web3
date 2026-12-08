@@ -1,0 +1,169 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fdf8f3;
+    color: #580017;
+}
+
+/* HEADER */
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #eaded5;
+}
+
+.logo {
+    color: #580017;
+    text-decoration: none;
+    font-size: 25px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.back-link {
+    color: #580017;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #c7a66a;
+}
+
+/* PRODUCT DETAILS */
+
+.details-container {
+    max-width: 1100px;
+    width: 85%;
+    margin: 70px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.details-image {
+    height: 500px;
+    background-color: #f3eae3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a18a7a;
+    font-size: 14px;
+}
+
+.section-subtitle {
+    color: #c7a66a;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.details-info h1 {
+    font-size: 38px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.product-price {
+    color: #a88955;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.details-line {
+    height: 1px;
+    background-color: #e5d7cc;
+    margin-bottom: 30px;
+}
+
+.details-info h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.back-button {
+    display: inline-block;
+    background-color: #580017;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background-color: #c7a66a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .details-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin: 40px auto;
+    }
+
+    .details-image {
+        height: 350px;
+    }
+
+    .details-info h1 {
+        font-size: 30px;
+    }
+
+    .details-header {
+        padding: 20px 5%;
+    }
+}
+.details-image {
+    width: 100%;
+    max-width: 400px;
+    height: 350px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+@media (max-width: 450px) {
+    .details-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .details-image {
+        height: 280px;
+    }
+
+    .details-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+}
+

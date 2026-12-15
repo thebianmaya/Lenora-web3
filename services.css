@@ -313,3 +313,136 @@ body {
         gap: 15px;
     }
 }
+
+/* PERFUME COLLECTION */
+
+.perfume-collection {
+    background-color: #fdf8f3;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.perfume-collection > h2 {
+    color: #580017;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 55px;
+}
+
+.perfume-category {
+    max-width: 850px;
+    margin: 0 auto 55px;
+}
+
+.perfume-category h3 {
+    color: #580017;
+    font-size: 21px;
+    letter-spacing: 3px;
+    padding: 18px 0;
+    border-top: 1px solid #c7a66a;
+    border-bottom: 1px solid #c7a66a;
+    margin-bottom: 30px;
+}
+
+.perfume-item {
+    padding: 20px 15px;
+    border-bottom: 1px solid #e8daca;
+}
+
+.perfume-item h4 {
+    color: #580017;
+    font-size: 19px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.perfume-prices {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.perfume-prices p {
+    color: #80634f;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.perfume-prices span {
+    color: #580017;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.no-perfumes {
+    color: #a18b7b;
+    font-style: italic;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .perfume-collection {
+        padding: 50px 5%;
+    }
+
+    .perfume-collection > h2 {
+        font-size: 24px;
+    }
+
+    .perfume-prices {
+        gap: 25px;
+    }
+}
+button.service-btn {
+    display: inline-block;
+    background-color: #580017;
+    color: #fdf8f3;
+    border: 1px solid #580017;
+    padding: 13px 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button.service-btn:hover {
+    background-color: #c7a66a;
+    border-color: #c7a66a;
+    color: #fff;
+}
+
+.perfume-collection[hidden] {
+    display: none;
+}
+.perfume-prices {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.perfume-prices p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+}
+
+.perfume-prices span {
+    display: block;
+    min-width: 90px;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .perfume-prices {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+}

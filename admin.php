@@ -7,6 +7,9 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
     exit;
 }
 require_once "includes/db.php";
+$perfumePrices = $conn->query("
+    SELECT * FROM perfume_prices WHERE id = 1
+")->fetch_assoc();
 //delete mssg
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_message"])) {
     $message_id = (int) $_POST["delete_message"];
@@ -32,6 +35,10 @@ $messages = $conn->query("
     SELECT * FROM contact_messages
     ORDER BY created_at DESC
 ");
+$perfumes = $conn->query("
+    SELECT * FROM perfumes
+    ORDER BY id DESC
+");
 ?>
 
 <!DOCTYPE html>
@@ -50,16 +57,19 @@ $messages = $conn->query("
 
         <aside class="sidebar">
 
-            <a href="index.html" class="admin-logo">LENORA</a>
+            <a href="index.php" class="admin-logo">LENORA</a>
 
             <p class="sidebar-label">MAIN MENU</p>
 
             <nav class="sidebar-nav">
                 <a href="#" class="active">Dashboard</a>
                 <a href="#products">Products</a>
+                <a href="#perfumes">Perfumes</a>
+                <a href="#add-perfumes">Add Perfume</a>
+                <a href="#perfume-prices">Perfume Prices</a>
                 <a href="#add-product">Add Product</a>
                 <a href="#messages">Messages</a>
-                <a href="index.html">View Website</a>
+                <a href="index.php">View Website</a>
             </nav>
 
             <a href="login.php" class="logout-link">Logout</a>
@@ -158,6 +168,193 @@ $messages = $conn->query("
                 </form>
 
             </section>
+
+
+<section class="admin-section" id="perfume-prices">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-subtitle">PERFUME COLLECTION</p>
+            <h2>Perfume Prices</h2>
+        </div>
+    </div>
+
+    <form class="product-form" action="update-perfume-prices.php" method="POST">
+
+        <div class="form-group">
+            <label>30ml Price ($)</label>
+            <input
+                type="number"
+                name="price_30"
+                step="0.01"
+                min="0"
+                value="<?php echo htmlspecialchars($perfumePrices['price_30']); ?>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>50ml Price ($)</label>
+            <input
+                type="number"
+                name="price_50"
+                step="0.01"
+                min="0"
+                value="<?php echo htmlspecialchars($perfumePrices['price_50']); ?>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>100ml Price ($)</label>
+            <input
+                type="number"
+                name="price_100"
+                step="0.01"
+                min="0"
+                value="<?php echo htmlspecialchars($perfumePrices['price_100']); ?>"
+                required
+            >
+        </div>
+
+        <button type="submit" class="save-btn">
+            Update Prices
+        </button>
+
+    </form>
+
+</section>
+
+<section class="admin-section" id="add-perfumes">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-subtitle">PERFUME COLLECTION</p>
+            <h2>Add New Perfume</h2>
+        </div>
+    </div>
+
+    <form class="product-form" action="save-perfume.php" method="POST">
+
+        <div class="form-group">
+            <label>Perfume Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter perfume name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Perfume Type</label>
+            <select name="type" required>
+                <option value="">Select type</option>
+                <option value="Women">Women's</option>
+                <option value="Men">Men's</option>
+                <option value="Unisex">Unisex</option>
+            </select>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Perfume
+        </button>
+
+    </form>
+
+</section>
+
+
+
+
+<section class="admin-section" id="perfumes">
+
+    <p class="section-subtitle">MANAGE YOUR FRAGRANCES</p>
+    <h2>All Perfumes</h2>
+
+    <div class="products-table-wrapper">
+        <table class="products-table">
+
+            <thead>
+                <tr>
+                    <th>Perfume Name</th>
+                    <th>Type</th>
+                    <th>30ml</th>
+                    <th>50ml</th>
+                    <th>100ml</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php if ($perfumes && $perfumes->num_rows > 0): ?>
+
+                    <?php while ($perfume = $perfumes->fetch_assoc()): ?>
+
+                        <tr>
+
+                            <td>
+                                <?php echo htmlspecialchars($perfume['name']); ?>
+                            </td>
+
+                            <td>
+                                <?php echo htmlspecialchars($perfume['type']); ?>
+                            </td>
+
+                            <td>
+                                $<?php echo number_format((float)$perfume['price_30'], 2); ?>
+                            </td>
+
+                            <td>
+                                $<?php echo number_format((float)$perfume['price_50'], 2); ?>
+                            </td>
+
+                            <td>
+                                $<?php echo number_format((float)$perfume['price_100'], 2); ?>
+                            </td>
+
+                            <td class="action-buttons">
+
+                                <a href="edit-perfume.php?id=<?php echo (int)$perfume['id']; ?>"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="delete-perfume.php"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Are you sure you want to delete this perfume?');">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="<?php echo (int)$perfume['id']; ?>">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endwhile; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            No perfumes added yet.
+                        </td>
+                    </tr>
+
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
 
 
 <section class="admin-section" id="products">

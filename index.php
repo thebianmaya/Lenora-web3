@@ -91,7 +91,7 @@ $featuredProducts = $conn->query("
                     <p>Little details, endless elegance.</p>
                 </a>
 
-                <a href="products.php?category=perfumes" class="category-card">
+                <a href="services.php" class="category-card">
                     <span>02</span>
                     <h3>Perfumes</h3>
                     <p>Find a fragrance that feels like you.</p>

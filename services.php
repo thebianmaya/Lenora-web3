@@ -1,5 +1,15 @@
+
 <?php
 session_start();
+require_once "includes/db.php";
+$prices = $conn->query("
+    SELECT * FROM perfume_prices WHERE id = 1
+")->fetch_assoc();
+
+$perfumes = $conn->query("
+    SELECT * FROM perfumes
+    ORDER BY FIELD(type, 'Women', 'Men', 'Unisex'), name ASC
+");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,7 +26,6 @@ session_start();
 
 <header class="services-header">
 
-   
     <a href="index.php" class="back-home">← Back to Home</a>
 
     <p class="section-subtitle">BEAUTY & SELF-CARE</p>
@@ -27,47 +36,139 @@ session_start();
 
 </header>
 
-    <main class="services-container">
+<main class="services-container">
 
-        <section class="service-section">
+    <!-- Nails & Makeup -->
+    <section class="service-section">
 
-            <h2>Nails & Makeup</h2>
+        <h2>Nails & Makeup</h2>
 
+        <p>
+            Discover beauty services tailored to your style
+            and make every occasion special.
+        </p>
+
+        <a href="#contact" class="service-btn">
+            Book Your Look
+        </a>
+
+    </section>
+
+    <!-- Perfumes -->
+    <section class="service-section">
+
+        <h2>Perfumes</h2>
+
+        <p>
+            Discover captivating fragrances and find
+            the perfect scent for every occasion.
+        </p>
+
+        <button type="button" class="service-btn" id="explore-perfumes">
+            Explore Perfumes
+        </button>
+
+    </section>
+
+
+    <!-- Perfume Collection -->
+    <section class="perfume-collection" id="perfume-collection" hidden>
+
+        <p class="section-subtitle">OUR SIGNATURE SCENTS</p>
+
+        <h2>OUR PERFUME COLLECTION</h2>
+
+        <!-- Fixed Prices -->
+        <div class="perfume-prices">
             <p>
-                Discover beauty services tailored to your style
-                and make every occasion special.
+                30ml
+                <span>$<?php echo number_format((float)$prices['price_30'], 2); ?></span>
             </p>
 
-            <a href="#contact" class="service-btn">
-                Book Your Look
-            </a>
-
-        </section>
-
-        <section class="service-section">
-
-            <h2>Perfumes</h2>
-
             <p>
-                Discover captivating fragrances and find
-                the perfect scent for every occasion.
+                50ml
+                <span>$<?php echo number_format((float)$prices['price_50'], 2); ?></span>
             </p>
 
-            <a href="#contact" class="service-btn">
-                Explore Perfumes
-            </a>
+            <p>
+                100ml
+                <span>$<?php echo number_format((float)$prices['price_100'], 2); ?></span>
+            </p>
+        </div>
 
-        </section>
+    <?php
+    $types = [
+        "Women" => "WOMEN'S PERFUMES",
+        "Men" => "MEN'S PERFUMES",
+        "Unisex" => "UNISEX PERFUMES"
+    ];
 
-        <section class="service-contact" id="contact">
+    foreach ($types as $type => $heading):
+    ?>
 
-            <h2>Ready to Book?</h2>
+        <div class="perfume-category">
 
-            <p>Contact us to learn more about our services.</p>
+            <h3><?php echo $heading; ?></h3>
 
-        </section>
+            <?php
+            $perfumes->data_seek(0);
+            $hasPerfumes = false;
 
-    </main>
+            while ($perfume = $perfumes->fetch_assoc()):
+                if ($perfume['type'] === $type):
+                    $hasPerfumes = true;
+            ?>
+
+                <div class="perfume-item">
+                    <h4>
+                        <?php echo htmlspecialchars($perfume['name']); ?>
+                    </h4>
+                </div>
+
+            <?php
+                endif;
+            endwhile;
+
+            if (!$hasPerfumes):
+            ?>
+
+                <p class="no-perfumes">Coming Soon</p>
+
+            <?php endif; ?>
+
+        </div>
+
+    <?php endforeach; ?>
+
+</section>
+
+
+</main>
+
+<script>
+const exploreButton = document.getElementById("explore-perfumes");
+const perfumeCollection = document.getElementById("perfume-collection");
+
+exploreButton.addEventListener("click", function () {
+
+    perfumeCollection.hidden = !perfumeCollection.hidden;
+
+    if (perfumeCollection.hidden) {
+
+        exploreButton.textContent = "Explore Perfumes";
+
+    } else {
+
+        exploreButton.textContent = "Hide Perfumes";
+
+        perfumeCollection.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+});
+</script>
 
 </body>
 </html>

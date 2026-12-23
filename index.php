@@ -211,5 +211,6 @@ $featuredProducts = $conn->query("
     </div>
 
 </footer>
+    <?php include "chatbot.php"; ?>
 </body>
 </html>

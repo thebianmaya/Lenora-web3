@@ -169,6 +169,6 @@ exploreButton.addEventListener("click", function () {
 
 });
 </script>
-
+<?php include "chatbot.php"; ?>
 </body>
 </html>

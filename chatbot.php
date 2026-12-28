@@ -124,7 +124,10 @@
 
     <div id="lenora-chat-messages">
         <div class="lenora-message lenora-bot">
-            Hello! Welcome to Lenora. 💕 How can I help you today?
+            Welcome to Lenora ✨
+
+Your beauty journey starts here.
+I'm your personal beauty assistant. How may I help you today? 💕
         </div>
     </div>
 
@@ -177,7 +180,12 @@ chatForm.addEventListener("submit", async function (event) {
     chatInput.value = "";
     sendButton.disabled = true;
     sendButton.textContent = "...";
-
+    const typingMessage = document.createElement("div");
+    typingMessage.className = "lenora-message lenora-bot";
+    typingMessage.textContent = "Lenora AI is typing...";
+    chatMessages.appendChild(typingMessage);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
     try {
         const formData = new FormData();
         formData.append("message", message);
@@ -187,16 +195,26 @@ chatForm.addEventListener("submit", async function (event) {
             body: formData
         });
 
-        const data = await response.json();
+        const rawResponse = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(rawResponse);
+        } catch {
+            throw new Error(rawResponse.replace(/<[^>]*>/g, " ").trim().substring(0, 500));
+        }
 
         if (!response.ok) {
             throw new Error(data.error || "Something went wrong.");
         }
 
+        typingMessage.remove();
         addMessage(data.reply, "lenora-bot");
 
     } catch (error) {
-        addMessage("Sorry! Something went wrong. Please try again.", "lenora-bot");
+        typingMessage.remove();
+        addMessage(error.message, "lenora-bot");
         console.error(error);
     }
 

@@ -39,6 +39,10 @@ $perfumes = $conn->query("
     SELECT * FROM perfumes
     ORDER BY id DESC
 ");
+$beautyServices = $conn->query("
+    SELECT * FROM beauty_services
+    ORDER BY category ASC, name ASC
+");
 ?>
 
 <!DOCTYPE html>
@@ -67,6 +71,8 @@ $perfumes = $conn->query("
                 <a href="#perfumes">Perfumes</a>
                 <a href="#add-perfumes">Add Perfume</a>
                 <a href="#perfume-prices">Perfume Prices</a>
+                <a href="#beauty-services">Beauty Services</a>
+                <a href="#add-beauty-service">Add Beauty Service</a>
                 <a href="#add-product">Add Product</a>
                 <a href="#messages">Messages</a>
                 <a href="index.php">View Website</a>
@@ -225,7 +231,145 @@ $perfumes = $conn->query("
 
 </section>
 
-<section class="admin-section" id="add-perfumes">
+<section class="admin-section" id="add-beauty-service">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-subtitle">NAILS & MAKEUP</p>
+            <h2>Add New Beauty Service</h2>
+        </div>
+    </div>
+
+    <form class="product-form" action="save-beauty-service.php" method="POST">
+
+        <div class="form-group">
+            <label>Service Name</label>
+            <input type="text" name="name"
+                   placeholder="Example: Fiber Nails" required>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option value="Nails">Nails</option>
+                <option value="Makeup">Makeup</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea name="description" rows="4"
+                      placeholder="Describe the service..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Duration</label>
+            <input type="text" name="duration"
+                   placeholder="Example: 1 hour 30 minutes" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" name="price" step="0.01"
+                   min="0" placeholder="Enter price" required>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Beauty Service
+        </button>
+
+    </form>
+
+</section>
+
+<section class="admin-section" id="beauty-services">
+
+    <p class="section-subtitle">NAILS & MAKEUP</p>
+    <h2>All Beauty Services</h2>
+
+    <div class="products-table-wrapper">
+        <table class="products-table">
+
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php if ($beautyServices && $beautyServices->num_rows > 0): ?>
+
+                    <?php while ($service = $beautyServices->fetch_assoc()): ?>
+
+                        <tr>
+                            <td>
+                                <?php echo htmlspecialchars($service['name']); ?>
+                            </td>
+
+                            <td>
+                                <?php echo htmlspecialchars($service['category']); ?>
+                            </td>
+
+                            <td>
+                                <?php echo htmlspecialchars($service['description']); ?>
+                            </td>
+
+                            <td>
+                                <?php echo htmlspecialchars($service['duration']); ?>
+                            </td>
+
+                            <td>
+                                $<?php echo number_format((float)$service['price'], 2); ?>
+                            </td>
+
+                            <td class="action-buttons">
+                                <a href="edit-beauty-service.php?id=<?php echo (int)$service['id']; ?>"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="delete-beauty-service.php"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Are you sure you want to delete this service?');">
+
+                                    <input type="hidden" name="id"
+                                           value="<?php echo (int)$service['id']; ?>">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    <?php endwhile; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            No beauty services added yet.
+                        </td>
+                    </tr>
+
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+<section class="admin-section" id="perfumes">
 
     <div class="section-heading">
         <div>
